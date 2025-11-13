@@ -12,9 +12,8 @@ El proyecto permite probar endpoints básicos y validar el estado del servicio c
 
 ## Instalación y ejecución
 
-git clone 
-
-cd 
+git clone https://github.com/ArgDani15/API
+cd API
 
 docker compose up --build
 

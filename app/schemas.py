@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field, condecimal
 from typing import Optional
+from datetime import datetime
 
 class ItemCrear(BaseModel):
     nombre: str = Field(..., min_length=1, max_length=100)
@@ -11,7 +12,7 @@ class ItemLeer(BaseModel):
     nombre: str
     descripcion: Optional[str]
     precio: float
-    creado_en: str
+    creado_en: datetime   # <-- cambiar a datetime
 
     class Config:
         orm_mode = True

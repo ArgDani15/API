@@ -4,6 +4,10 @@ from fastapi.testclient import TestClient
 os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
 
 from app.main import app
+from app.db import init_db
+
+init_db()
+
 client = TestClient(app)
 
 def test_crear_item_valido():

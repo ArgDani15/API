@@ -12,15 +12,25 @@ El proyecto permite probar endpoints básicos y validar el estado del servicio c
 
 ## Instalación y ejecución
 
-git clone https://github.com/ArgDani15/API
-cd API
+>git clone https://github.com/ArgDani15/API
 
-docker compose up --build
+>cd API
+
+>docker compose up --build
 
 La API estará disponible en:  
 http://localhost:8001/docs
 
 ## Pruebas rápidas
+
+Activar venv (powershell)
+>venv\Scripts\activate
+
+Instalar dependencias
+>pip install -r requirements.txt
+>pip install pytest pytest-asyncio
+
+>python -m pytest -v
 
 ### Verificar estado
 

@@ -1,9 +1,28 @@
 from sqlmodel import SQLModel, create_engine, Session
 from .core.config import config
+from sqlalchemy.pool import StaticPool
 
-engine = create_engine(config.DATABASE_URL, echo=False)
+DATABASE_URL = config.DATABASE_URL
 
-def init_db():
+if DATABASE_URL.startswith("sqlite"):
+    connect_args = {"check_same_thread": False}
+    if DATABASE_URL == "sqlite:///:memory:":
+        engine = create_engine(
+            DATABASE_URL,
+            echo=False,
+            connect_args=connect_args,
+            poolclass=StaticPool,
+        )
+    else:
+        engine = create_engine(
+            DATABASE_URL,
+            echo=False,
+            connect_args=connect_args,
+        )
+else:
+    engine = create_engine(DATABASE_URL, echo=False)
+
+def init_db() -> None:
     SQLModel.metadata.create_all(engine)
 
 def get_session():
